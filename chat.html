@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greek Learning Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .message-bubble {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .typing-indicator {
+            animation: typing 1.5s infinite;
+        }
+        @keyframes typing {
+            0%, 60%, 100% { opacity: 0.3; }
+            30% { opacity: 1; }
+        }
+        .chat-container {
+            height: calc(100vh - 200px);
+        }
+        .streaming-cursor {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .slider {
+            background: linear-gradient(to right, #3b82f6 0%, #3b82f6 20%, #374151 20%, #374151 100%);
+        }
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        .slider::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-x-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div class="absolute top-40 left-40 w-60 h-60 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="mb-6">
+                <div class="inline-flex items-center justify-center w-20 h-20 glass rounded-full shadow-2xl">
+                    <span class="text-3xl">🇬🇷</span>
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold gradient-text mb-4 tracking-tight">
+                Greek Learning Chat
+            </h1>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                Ask questions about Greek language, culture, and get personalized help
+            </p>
+        </header>
+
+        <!-- Navigation -->
+        <div class="text-center mb-8">
+            <a href="index.html" class="glass hover:bg-white/10 text-white font-medium py-2 px-6 rounded-xl transition-all duration-300 border border-white/20">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Back to Exercises
+            </a>
+        </div>
+
+        <!-- Chat Container -->
+        <main class="max-w-4xl mx-auto">
+            <div class="glass rounded-3xl p-6 card-hover">
+                <!-- Chat Header -->
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 glass rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Greek AI Assistant</h3>
+                            <p class="text-sm text-gray-400">Ready to help with your Greek learning</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="toggle-system-prompt" class="glass hover:bg-white/10 text-gray-300 hover:text-white p-2 rounded-lg transition-all duration-300 border border-white/20" title="Customize AI behavior">
+                            <i class="fas fa-cog text-sm"></i>
+                        </button>
+                        <button id="clear-chat" class="glass hover:bg-white/10 text-gray-300 hover:text-white p-2 rounded-lg transition-all duration-300 border border-white/20">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                        <button id="export-chat" class="glass hover:bg-white/10 text-gray-300 hover:text-white p-2 rounded-lg transition-all duration-300 border border-white/20">
+                            <i class="fas fa-download text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Configuration Panel -->
+                <div id="config-panel" class="hidden mb-6">
+                    <div class="glass rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-md font-semibold text-white">AI Configuration</h4>
+                            <button id="reset-all-config" class="glass hover:bg-white/10 text-gray-300 hover:text-white px-3 py-1 rounded-lg text-sm transition-all duration-300 border border-white/20">
+                                Reset All
+                            </button>
+                        </div>
+                        
+                        <!-- System Prompt Section -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-white mb-2">Custom System Prompt</label>
+                            <textarea 
+                                id="system-prompt-input" 
+                                placeholder="Enter a custom system prompt to change how the AI behaves..."
+                                class="w-full glass rounded-xl p-3 text-white placeholder-gray-400 resize-none border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                                rows="3"
+                            ></textarea>
+                            <div class="mt-1 text-xs text-gray-400">
+                                Leave empty for default Greek learning assistant behavior.
+                            </div>
+                        </div>
+
+                        <!-- Token Configuration -->
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-sm font-medium text-white">Max Tokens per Response</label>
+                                <span id="token-value" class="text-sm text-blue-400 font-mono">200</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="token-slider" 
+                                min="50" 
+                                max="1000" 
+                                value="200" 
+                                step="50"
+                                class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider"
+                            />
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>50 (Short)</span>
+                                <span>500 (Medium)</span>
+                                <span>1000 (Long)</span>
+                            </div>
+                        </div>
+
+                        <!-- Memory Management -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-white mb-2">Memory Management</label>
+                            <div class="flex space-x-2">
+                                <button id="flush-memory" class="glass hover:bg-white/10 text-gray-300 hover:text-white px-3 py-2 rounded-lg text-sm transition-all duration-300 border border-white/20">
+                                    <i class="fas fa-brain mr-1"></i>
+                                    Flush Memory
+                                </button>
+                                <button id="clear-conversation" class="glass hover:bg-white/10 text-gray-300 hover:text-white px-3 py-2 rounded-lg text-sm transition-all duration-300 border border-white/20">
+                                    <i class="fas fa-trash mr-1"></i>
+                                    Clear Chat
+                                </button>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-400">
+                                Flush Memory: Reset AI's conversation context. Clear Chat: Remove all messages.
+                            </div>
+                        </div>
+
+                        <!-- Usage Statistics -->
+                        <div class="border-t border-white/10 pt-4">
+                            <label class="block text-sm font-medium text-white mb-2">Usage Statistics</label>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div class="glass rounded-lg p-3">
+                                    <div class="text-gray-400">Total Messages</div>
+                                    <div id="total-messages" class="text-white font-semibold">0</div>
+                                </div>
+                                <div class="glass rounded-lg p-3">
+                                    <div class="text-gray-400">Tokens Used</div>
+                                    <div id="total-tokens" class="text-white font-semibold">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div id="chat-messages" class="chat-container overflow-y-auto space-y-4 mb-6 pr-2">
+                    <!-- Welcome Message -->
+                    <div class="message-bubble flex items-start space-x-3">
+                        <div class="w-8 h-8 glass rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-robot text-blue-400 text-sm"></i>
+                        </div>
+                        <div class="glass rounded-2xl p-4 max-w-[80%]">
+                            <p class="text-white">Hello! I'm your Greek learning assistant. Feel free to ask me anything about Greek language, grammar, vocabulary, culture, or any questions you have while learning Greek. How can I help you today?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="hidden flex items-center space-x-3 mb-4">
+                    <div class="w-8 h-8 glass rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot text-blue-400 text-sm"></i>
+                    </div>
+                    <div class="glass rounded-2xl p-4">
+                        <div class="flex space-x-1">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full typing-indicator"></div>
+                            <div class="w-2 h-2 bg-blue-400 rounded-full typing-indicator" style="animation-delay: 0.2s;"></div>
+                            <div class="w-2 h-2 bg-blue-400 rounded-full typing-indicator" style="animation-delay: 0.4s;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="flex items-start space-x-3">
+                    <div class="flex-1">
+                        <textarea 
+                            id="message-input" 
+                            placeholder="Ask me anything about Greek language..."
+                            class="w-full glass rounded-2xl p-4 text-white placeholder-gray-400 resize-none border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <button 
+                        id="send-button" 
+                        class="glass hover:bg-white/10 text-white p-4 rounded-2xl transition-all duration-300 transform hover:scale-105 border border-white/20 disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0 h-[52px] w-[52px] flex items-center justify-center"
+                    >
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <button class="quick-action glass hover:bg-white/10 text-gray-300 hover:text-white px-3 py-2 rounded-lg text-sm transition-all duration-300 border border-white/20">
+                        Explain Greek grammar
+                    </button>
+                    <button class="quick-action glass hover:bg-white/10 text-gray-300 hover:text-white px-3 py-2 rounded-lg text-sm transition-all duration-300 border border-white/20">
+                        Translate to Greek
+                    </button>
+                    <button class="quick-action glass hover:bg-white/10 text-gray-300 hover:text-white px-3 py-2 rounded-lg text-sm transition-all duration-300 border border-white/20">
+                        Greek vocabulary
+                    </button>
+                    <button class="quick-action glass hover:bg-white/10 text-gray-300 hover:text-white px-3 py-2 rounded-lg text-sm transition-all duration-300 border border-white/20">
+                        Cultural tips
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>

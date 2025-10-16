@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greek Language Exercise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .greek-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.5rem;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .difficulty-card input:checked + div {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+        .option-selected {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-x-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div class="absolute top-40 left-40 w-60 h-60 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 py-8">
+        <!-- Modern Header -->
+        <header class="text-center mb-12">
+            <div class="mb-6">
+                <div class="inline-flex items-center justify-center w-20 h-20 glass rounded-full shadow-2xl">
+                    <span class="text-3xl">🇬🇷</span>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-4 tracking-tight">
+                Greek Learning
+            </h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                Master the beautiful Greek language through interactive exercises and immersive learning
+            </p>
+            
+            <!-- Navigation Links -->
+            <div class="flex justify-center space-x-4 mt-6">
+                <a href="chat.html" class="glass hover:bg-white/10 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 border border-white/20">
+                    <i class="fas fa-comments mr-2"></i>
+                    Chat with AI
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="glass rounded-3xl p-8 md:p-12 text-center card-hover">
+                <div class="mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl mb-6 pulse-glow">
+                        <i class="fas fa-graduation-cap text-2xl text-white"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Learn?</h2>
+                    <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                        Choose your level and dive into interactive exercises covering vocabulary, grammar, and cultural insights.
+                    </p>
+                </div>
+                
+                <!-- Difficulty Selection Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <label class="difficulty-card cursor-pointer group">
+                        <input type="radio" name="difficulty" value="beginner" checked class="hidden">
+                        <div class="glass rounded-2xl p-8 text-center transition-all duration-300 group-hover:bg-white/10 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 glass rounded-xl mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-seedling text-green-400 text-lg"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Beginner</h3>
+                                <p class="text-gray-300 text-sm">Basic vocabulary and simple phrases</p>
+                            </div>
+                        </div>
+                    </label>
+                    
+                    <label class="difficulty-card cursor-pointer group">
+                        <input type="radio" name="difficulty" value="intermediate" class="hidden">
+                        <div class="glass rounded-2xl p-8 text-center transition-all duration-300 group-hover:bg-white/10 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 glass rounded-xl mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-fire text-yellow-400 text-lg"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Intermediate</h3>
+                                <p class="text-gray-300 text-sm">Grammar rules and complex phrases</p>
+                            </div>
+                        </div>
+                    </label>
+                    
+                    <label class="difficulty-card cursor-pointer group">
+                        <input type="radio" name="difficulty" value="advanced" class="hidden">
+                        <div class="glass rounded-2xl p-8 text-center transition-all duration-300 group-hover:bg-white/10 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 glass rounded-xl mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-crown text-red-400 text-lg"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Advanced</h3>
+                                <p class="text-gray-300 text-sm">Complex grammar and cultural nuances</p>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                
+                <button id="start-btn" class="glass hover:bg-white/10 text-white font-bold py-4 px-12 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl text-lg border border-white/20">
+                    <i class="fas fa-play mr-2"></i>
+                    Start Learning Journey
+                </button>
+            </div>
+
+            <!-- Exercise Screen -->
+            <div id="exercise-screen" class="hidden">
+                <!-- Top Stats Bar -->
+                <div class="glass rounded-2xl p-6 mb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                        <!-- Progress -->
+                        <div class="flex-1 w-full md:w-auto">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-300">Progress</span>
+                                <span id="progress-text" class="text-sm font-medium text-white">1 / 10</span>
+                            </div>
+                            <div class="w-full bg-gray-700/50 rounded-full h-3">
+                                <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-500" style="width: 10%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Score Cards -->
+                        <div class="flex space-x-4">
+                            <div class="glass rounded-xl p-4 text-center min-w-[100px]">
+                                <div class="text-2xl font-bold text-blue-400" id="score">0</div>
+                                <div class="text-xs text-gray-300">Score</div>
+                            </div>
+                            <div class="glass rounded-xl p-4 text-center min-w-[100px]">
+                                <div class="text-2xl font-bold text-green-400" id="streak">0</div>
+                                <div class="text-xs text-gray-300">Streak</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div id="question-container" class="mb-8">
+                    <div class="glass rounded-3xl p-8 md:p-12 text-center card-hover">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl mb-6">
+                            <i class="fas fa-question text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-6">Question</h3>
+                        <p id="question-text" class="text-xl md:text-2xl text-gray-200 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                        <!-- Options will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Feedback Modal -->
+                <div id="feedback" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                    <div class="glass rounded-3xl p-8 md:p-12 text-center max-w-md w-full card-hover">
+                        <div id="feedback-content" class="mb-6">
+                            <!-- Feedback content will be dynamically generated -->
+                        </div>
+                        <button id="next-btn" class="glass hover:bg-white/10 text-white font-bold py-3 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 border border-white/20">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="hidden">
+                <div class="glass rounded-3xl p-8 md:p-12 text-center card-hover">
+                    <div class="mb-8">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mb-6 pulse-glow">
+                            <i class="fas fa-trophy text-3xl text-white"></i>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Exercise Complete!</h2>
+                        <p class="text-gray-300 text-lg">Congratulations on completing your Greek learning session!</p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="glass rounded-2xl p-6 text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-star text-white text-lg"></i>
+                            </div>
+                            <div class="text-3xl font-bold text-blue-400 mb-2" id="final-score">0</div>
+                            <div class="text-sm text-gray-300">Final Score</div>
+                        </div>
+                        
+                        <div class="glass rounded-2xl p-6 text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-check text-white text-lg"></i>
+                            </div>
+                            <div class="text-3xl font-bold text-green-400 mb-2" id="correct-answers">0</div>
+                            <div class="text-sm text-gray-300">Correct</div>
+                        </div>
+                        
+                        <div class="glass rounded-2xl p-6 text-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-pink-600 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-times text-white text-lg"></i>
+                            </div>
+                            <div class="text-3xl font-bold text-red-400 mb-2" id="incorrect-answers">0</div>
+                            <div class="text-sm text-gray-300">Incorrect</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button id="restart-btn" class="glass hover:bg-white/10 text-white font-bold py-3 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 border border-white/20">
+                            <i class="fas fa-redo mr-2"></i>
+                            Try Again
+                        </button>
+                        <button id="new-exercise-btn" class="glass hover:bg-white/10 text-white font-bold py-3 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 border border-white/20">
+                            <i class="fas fa-plus mr-2"></i>
+                            New Exercise
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
